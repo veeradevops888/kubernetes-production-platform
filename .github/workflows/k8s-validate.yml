@@ -1,0 +1,14 @@
+name: Kubernetes Validate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Helm Lint
+        run: helm lint helm/sre-demo-app
